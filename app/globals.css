@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --fg: #1b1b1a;
+  --muted: #6b6a66;
+  --line: #e3e2de;
+  --accent: #2563eb;
+  --good: #15803d;
+  --bad: #c2410c;
+  --warn: #b45309;
+  --chart-muted: #b9b8b1;
+  --chart-grid: #ecebe7;
+  --chart-ref: #8a8984;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #121212;
+    --surface: #1b1b1b;
+    --fg: #ededeb;
+    --muted: #a3a29d;
+    --line: #2f2f2d;
+    --accent: #5b8def;
+    --good: #4ade80;
+    --bad: #fb923c;
+    --warn: #fbbf24;
+    --chart-muted: #6f6e69;
+    --chart-grid: #2a2a28;
+    --chart-ref: #8f8e88;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-geist-sans), "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Hide number input spinners; values are typed. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.recharts-wrapper text {
+  fill: var(--muted);
 }

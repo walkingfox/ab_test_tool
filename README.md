@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# A/B Test Tool
 
-## Getting Started
+전환율 A/B 테스트를 위한 계산기 웹앱 (Next.js App Router). 모든 계산은 브라우저에서 수행됩니다.
 
-First, run the development server:
+| 탭 | 경로 | 기능 |
+| --- | --- | --- |
+| Sample Size | `/sample-size` | variation당 필요 표본 수, 예상 실험 기간, MDE·기간 차트 |
+| Power 역계산 | `/power` | ① 목표 α에서 보장되는 최소 검정력, ② 목표 검정력을 보장하는 최소 α, 최소 MDE |
+| Chi-square 검정 | `/chi-square` | 독립성 χ² 검정, lift·신뢰구간, Yates 보정, SRM 점검 |
+
+입력값은 URL 쿼리에 저장되어 링크로 공유할 수 있습니다.
+
+## 개발
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm test        # lib/stats 단위 테스트 (scipy 참조값 비교)
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+통계 참조값 갱신: `python3 scripts/make_reference.py > lib/stats/__tests__/reference.json` (scipy 필요)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 구조
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `lib/stats/` — 정규분포(Φ, Φ⁻¹ AS241), 카이제곱 분포, 표본 수·검정력 계산, χ² 검정 (UI와 분리된 순수 함수)
+- `lib/url-state.ts` — 입력값 ↔ URL 쿼리 동기화, 탭 전환 시 입력 유지
+- `components/` — 탭별 계산기와 차트 (Recharts, 일부 SVG)
